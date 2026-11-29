@@ -28,7 +28,9 @@ NAMES = {"svr": "SVR", "rf": "RF", "xgb": "XGB", "dnn": "DNN", "lstm": "LSTM", "
 def main(kind, variant, only_seeds=None):
     table = build_table()
     R = targets(table)
-    params = json.loads((C.TUNING / f"{kind}_{variant}.json").read_text())["best_params"]
+    def params_for(block):
+        f = C.TUNING / (f"{kind}_{variant}_{block}.json" if C.RETUNE_EACH_BLOCK else f"{kind}_{variant}.json")
+        return json.loads(f.read_text())["best_params"]
     seeds = [0] if kind == "svr" else C.SEEDS          # SVR is deterministic
     if only_seeds:
         seeds = [s for s in seeds if s in only_seeds]
@@ -41,6 +43,7 @@ def main(kind, variant, only_seeds=None):
         parts = []
         for b in make_blocks(table):
             t0 = time.time()
+            params = params_for(b.name)
             if kind in SEQUENCE:
                 cal, ep = fit_predict(table, R, kind, params, variant, seed, b.pretrain, b.val, val_o=b.val)
                 n_ep = max(1, round(ep * len(b.fit) / len(b.pretrain)))

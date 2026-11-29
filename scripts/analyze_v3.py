@@ -25,6 +25,9 @@ from analyze import ensemble, ewma_sigma, load                    # noqa: E402
 
 OUT = C.RESULTS / "tables"
 MAIN_SET = ["ARIMA", "RF", "XGB", "GRU", "Chronos", "COMB", "SHRINK-COMB"]
+# Clark-West (2007) applies only to models estimated on the data that nest the RW (zero return forecast).
+# Chronos (zero-shot) and the combinations built from it or with fixed equal weights are excluded (revision R2).
+NOT_NESTED = {"Chronos", "COMB", "SHRINK-COMB", "SHRINK-Chronos"}
 BLOCK_ORDER = ["B1", "B2", "B3", "B4", "B5", "B6"]
 B_REPS, BOOT_SEED = 2000, 2026
 LOT_T = 10
@@ -87,6 +90,7 @@ def sets(labels):
 def c1_clark_west(test, labels):
     rows = []
     for set_name, models in sets(labels):
+        models = [m for m in models if m not in NOT_NESTED]
         for h in C.HORIZONS:
             part = []
             for m in models:

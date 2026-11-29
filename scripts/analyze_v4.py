@@ -172,7 +172,9 @@ def e3_selection(ens, labels):
     for proc, g in cells.groupby("procedure"):
         freq = g["selected"].value_counts()
         summ.append({"procedure": proc, "n_cells": len(g), "n_worse_than_RW": int(g["worse_than_RW"].sum()),
-                     "n_better_than_RW": int(g["better_than_RW"].sum()), "share_worse_than_RW": g["worse_than_RW"].mean(),
+                     "n_better_than_RW": int(g["better_than_RW"].sum()),
+                     "n_ties": int(len(g) - g["worse_than_RW"].sum() - g["better_than_RW"].sum()),
+                     "share_worse_than_RW": g["worse_than_RW"].mean(),
                      "stat_kind": g["stat_kind"].iloc[0], "mean_test_stat": g["test_stat"].mean(),
                      "median_test_stat": g["test_stat"].median(), "mean_selection_regret": g["selection_regret"].mean(),
                      "n_RW_selected": int((g["selected"] == "RW").sum()),
@@ -181,7 +183,8 @@ def e3_selection(ens, labels):
     if len(shrink):
         cellp = shrink[shrink["block"] != "summary"]
         summ.append({"procedure": "P4", "n_cells": len(cellp), "n_worse_than_RW": int(cellp["worse_than_w0"].sum()),
-                     "n_better_than_RW": int(cellp["better_than_w0"].sum()), "share_worse_than_RW": cellp["worse_than_w0"].mean(),
+                     "n_better_than_RW": int(cellp["better_than_w0"].sum()), "n_ties": int(cellp["tie_w0"].sum()),
+                     "share_worse_than_RW": cellp["worse_than_w0"].mean(),
                      "stat_kind": "MAE ratio selected w vs w = 0", "mean_test_stat": cellp["ratio_vs_w0"].mean(),
                      "median_test_stat": cellp["ratio_vs_w0"].median(), "mean_selection_regret": np.nan,
                      "n_RW_selected": int((cellp["w"] == 0).sum()), "selected_frequency": f"w = 0 in {int((cellp['w'] == 0).sum())} cells",
@@ -213,12 +216,15 @@ def e3_shrink(ens, labels):
         if (r["model"],) + key not in mae.index or (base,) + key not in mae.index:
             continue
         mw, m0, m1 = mae[(r["model"],) + key], mae[("RW",) + key], mae[(base,) + key]
+        # w = 0 reproduces the RW: equal MAE up to floating-point error is a tie, not "better" (revision R2)
+        tie0 = bool(np.isclose(mw, m0, rtol=1e-9, atol=0.0))
         rows.append({"model": r["model"], "block": r["block"], "h": r["h"], "w": r["w"], "MAE_selected_w": mw,
                      "MAE_w0": m0, "MAE_w1": m1, "ratio_vs_w0": mw / m0, "ratio_vs_w1": mw / m1,
-                     "better_than_w0": bool(mw < m0), "worse_than_w0": bool(mw > m0), "better_than_w1": bool(mw < m1)})
+                     "tie_w0": tie0, "better_than_w0": bool(mw < m0 and not tie0),
+                     "worse_than_w0": bool(mw > m0 and not tie0), "better_than_w1": bool(mw < m1)})
     out = pd.DataFrame(rows)
     if len(out):
-        s = out.groupby("model")[["better_than_w0", "worse_than_w0", "better_than_w1"]].mean().reset_index()
+        s = out.groupby("model")[["tie_w0", "better_than_w0", "worse_than_w0", "better_than_w1"]].mean().reset_index()
         s = s.rename(columns=lambda c: "share_" + c if c != "model" else c).assign(block="summary")
         out = pd.concat([out, s], ignore_index=True)
     out.to_csv(OUT / "v4_shrink_vs_endpoints.csv", index=False)

@@ -1,6 +1,7 @@
 """Tune each learned model once, on block B1 only: fit on B1 pre-train, score on B1 validation.
 
-The chosen hyperparameters are frozen for every block. Usage:
+The chosen hyperparameters are frozen for every block. With IJDSA_RETUNE_EACH_BLOCK=1 (robustness run
+'retune', revision R2) the same procedure is applied to every block separately. Usage:
     python scripts/tune.py rf full
 """
 import json
@@ -20,31 +21,43 @@ from src.learned import fit_predict, price_mae, space             # noqa: E402
 optuna.logging.set_verbosity(optuna.logging.WARNING)
 
 
+def tuning_file(kind, variant, block=None):
+    """Main run: one file per model (tuned on B1). Run 'retune': one file per model and block."""
+    return C.TUNING / (f"{kind}_{variant}_{block}.json" if block else f"{kind}_{variant}.json")
+
+
 def main(kind, variant):
-    if (C.TUNING / f"{kind}_{variant}.json").exists():
-        print(kind, variant, "already tuned, skipped (hyperparameters are frozen)", flush=True)
-        return
     table = build_table()
     R = targets(table)
-    b1 = [b for b in make_blocks(table) if b.name == C.TUNE_ON_BLOCK][0]
+    blocks = make_blocks(table)
+    if not C.RETUNE_EACH_BLOCK:
+        blocks = [b for b in blocks if b.name == C.TUNE_ON_BLOCK]
+    for b in blocks:
+        f = tuning_file(kind, variant, b.name if C.RETUNE_EACH_BLOCK else None)
+        if f.exists():
+            print(kind, variant, b.name, "already tuned, skipped (hyperparameters are frozen)", flush=True)
+            continue
+        tune_block(table, R, kind, variant, b, f)
 
+
+def tune_block(table, R, kind, variant, b, f):
+    """Fit on the block's pre-train origins, score on its validation origins (both end before the block)."""
     def objective(trial):
         p = space(trial, kind)
-        pred, ep = fit_predict(table, R, kind, p, variant, 42, b1.pretrain, b1.val, val_o=b1.val)
+        pred, ep = fit_predict(table, R, kind, p, variant, 42, b.pretrain, b.val, val_o=b.val)
         if ep is not None:
             trial.set_user_attr("best_epoch", ep)
-        return price_mae(table, R, b1.val, pred)
+        return price_mae(table, R, b.val, pred)
 
     t0 = time.time()
     study = optuna.create_study(direction="minimize", sampler=optuna.samplers.TPESampler(seed=42))
     study.optimize(objective, n_trials=C.N_TRIALS)
-    out = {"kind": kind, "variant": variant, "best_params": study.best_params,
+    out = {"kind": kind, "variant": variant, "block": b.name, "best_params": study.best_params,
            "best_val_mae": study.best_value, "seconds": round(time.time() - t0, 1),
            "trials": [{"params": t.params, "value": t.value, **t.user_attrs} for t in study.trials]}
-    d = C.TUNING
-    d.mkdir(parents=True, exist_ok=True)
-    (d / f"{kind}_{variant}.json").write_text(json.dumps(out, indent=1, default=str))
-    print(kind, variant, "best", round(study.best_value, 2), study.best_params, f"{out['seconds']}s", flush=True)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(json.dumps(out, indent=1, default=str))
+    print(kind, variant, b.name, "best", round(study.best_value, 2), study.best_params, f"{out['seconds']}s", flush=True)
 
 
 if __name__ == "__main__":

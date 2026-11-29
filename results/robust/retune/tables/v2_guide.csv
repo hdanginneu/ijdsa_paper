@@ -1,0 +1,211 @@
+state_var,state,h,indicator,recommend,grade,note
+all,all,1,accuracy,RW,default,"Moderate (sign-consistent, not significant): SHRINK-RF -0.04 (p_holm 1.000)"
+all,all,1,decision,RW,default,none
+all,all,2,accuracy,RW,default,none
+all,all,2,decision,RW,default,none
+all,all,3,accuracy,RW,default,none
+all,all,3,decision,RW,default,none
+all,all,4,accuracy,RW,default,none
+all,all,4,decision,RW,default,none
+all,all,5,accuracy,RW,default,none
+all,all,5,decision,RW,default,none
+all,all,6,accuracy,RW,default,none
+all,all,6,decision,RW,default,none
+all,all,7,accuracy,RW,default,none
+all,all,7,decision,RW,default,none
+trend,high,1,accuracy,RW,default,"Moderate (sign-consistent, not significant): RF -0.58 (p_holm 0.580); SHRINK-RF -0.57 (p_holm 0.580); COMB -0.14 (p_holm 1.000); SHRINK-XGB -0.07 (p_holm 1.000); SHRINK-COMB -0.06 (p_holm 1.000)"
+trend,high,1,decision,RW,default,none
+trend,high,2,accuracy,RW,default,"Moderate (sign-consistent, not significant): SHRINK-RF -1.07 (p_holm 0.798); RF -1.07 (p_holm 0.798); SHRINK-COMB -0.65 (p_holm 0.568); COMB -0.63 (p_holm 0.596); XGB -0.16 (p_holm 1.000); SHRINK-GRU -0.14 (p_holm 1.000)"
+trend,high,2,decision,RW,default,none
+trend,high,3,accuracy,RW,default,"Moderate (sign-consistent, not significant): SHRINK-COMB -0.72 (p_holm 1.000); SHRINK-RF -0.23 (p_holm 1.000)"
+trend,high,3,decision,RW,default,none
+trend,high,4,accuracy,RW,default,"Moderate (sign-consistent, not significant): SHRINK-GRU -0.46 (p_holm 1.000); SHRINK-RF -0.27 (p_holm 1.000)"
+trend,high,4,decision,RW,default,none
+trend,high,5,accuracy,RW,default,"Moderate (sign-consistent, not significant): SHRINK-COMB -1.53 (p_holm 1.000); SHRINK-RF -0.05 (p_holm 1.000)"
+trend,high,5,decision,RW,default,none
+trend,high,6,accuracy,RW,default,"Moderate (sign-consistent, not significant): SHRINK-RF -0.82 (p_holm 1.000)"
+trend,high,6,decision,RW,default,none
+trend,high,7,accuracy,RW,default,none
+trend,high,7,decision,RW,default,none
+trend,low,1,accuracy,RW,default,none
+trend,low,1,decision,RW,default,none
+trend,low,2,accuracy,RW,default,none
+trend,low,2,decision,RW,default,none
+trend,low,3,accuracy,RW,default,none
+trend,low,3,decision,RW,default,none
+trend,low,4,accuracy,RW,default,none
+trend,low,4,decision,RW,default,none
+trend,low,5,accuracy,RW,default,none
+trend,low,5,decision,RW,default,none
+trend,low,6,accuracy,RW,default,none
+trend,low,6,decision,RW,default,none
+trend,low,7,accuracy,RW,default,none
+trend,low,7,decision,RW,default,none
+trend,mid,1,accuracy,RW,default,"Moderate (sign-consistent, not significant): ARIMA -0.30 (p_holm 0.222)"
+trend,mid,1,decision,RW,default,none
+trend,mid,2,accuracy,RW,default,"Moderate (sign-consistent, not significant): ARIMA -0.29 (p_holm 0.108)"
+trend,mid,2,decision,RW,default,none
+trend,mid,3,accuracy,RW,default,"Moderate (sign-consistent, not significant): ARIMA -0.10 (p_holm 0.991)"
+trend,mid,3,decision,RW,default,none
+trend,mid,4,accuracy,RW,default,"Moderate (sign-consistent, not significant): ARIMA -0.15 (p_holm 0.617)"
+trend,mid,4,decision,RW,default,none
+trend,mid,5,accuracy,RW,default,none
+trend,mid,5,decision,RW,default,none
+trend,mid,6,accuracy,RW,default,none
+trend,mid,6,decision,RW,default,none
+trend,mid,7,accuracy,RW,default,none
+trend,mid,7,decision,RW,default,none
+vol,high,1,accuracy,RW,default,none
+vol,high,1,decision,RW,default,none
+vol,high,2,accuracy,RW,default,none
+vol,high,2,decision,RW,default,none
+vol,high,3,accuracy,RW,default,none
+vol,high,3,decision,RW,default,none
+vol,high,4,accuracy,RW,default,none
+vol,high,4,decision,RW,default,none
+vol,high,5,accuracy,RW,default,none
+vol,high,5,decision,RW,default,none
+vol,high,6,accuracy,RW,default,none
+vol,high,6,decision,RW,default,none
+vol,high,7,accuracy,RW,default,none
+vol,high,7,decision,RW,default,none
+vol,low,1,accuracy,RW,default,none
+vol,low,1,decision,RW,default,none
+vol,low,2,accuracy,RW,default,none
+vol,low,2,decision,RW,default,none
+vol,low,3,accuracy,RW,default,none
+vol,low,3,decision,RW,default,none
+vol,low,4,accuracy,RW,default,none
+vol,low,4,decision,RW,default,none
+vol,low,5,accuracy,RW,default,none
+vol,low,5,decision,RW,default,none
+vol,low,6,accuracy,RW,default,none
+vol,low,6,decision,RW,default,none
+vol,low,7,accuracy,RW,default,none
+vol,low,7,decision,RW,default,none
+vol,mid,1,accuracy,RW,default,none
+vol,mid,1,decision,RW,default,none
+vol,mid,2,accuracy,RW,default,none
+vol,mid,2,decision,RW,default,none
+vol,mid,3,accuracy,RW,default,none
+vol,mid,3,decision,RW,default,none
+vol,mid,4,accuracy,RW,default,none
+vol,mid,4,decision,RW,default,none
+vol,mid,5,accuracy,RW,default,none
+vol,mid,5,decision,RW,default,none
+vol,mid,6,accuracy,RW,default,none
+vol,mid,6,decision,RW,default,none
+vol,mid,7,accuracy,RW,default,none
+vol,mid,7,decision,RW,default,none
+volratio,high,1,accuracy,RW,default,"Moderate (sign-consistent, not significant): SHRINK-RF -0.32 (p_holm 1.000); SHRINK-XGB -0.02 (p_holm 1.000)"
+volratio,high,1,decision,RW,default,none
+volratio,high,2,accuracy,RW,default,"Moderate (sign-consistent, not significant): SHRINK-RF -0.35 (p_holm 1.000); RF -0.32 (p_holm 1.000)"
+volratio,high,2,decision,RW,default,none
+volratio,high,3,accuracy,RW,default,"Moderate (sign-consistent, not significant): SHRINK-RF -0.15 (p_holm 1.000)"
+volratio,high,3,decision,RW,default,none
+volratio,high,4,accuracy,RW,default,none
+volratio,high,4,decision,RW,default,none
+volratio,high,5,accuracy,RW,default,none
+volratio,high,5,decision,RW,default,"Moderate (sign-consistent, not significant): XGB -12.72 (p_holm 0.199)"
+volratio,high,6,accuracy,RW,default,none
+volratio,high,6,decision,RW,default,none
+volratio,high,7,accuracy,RW,default,none
+volratio,high,7,decision,RW,default,none
+volratio,low,1,accuracy,RW,default,"Moderate (sign-consistent, not significant): ARIMA -0.09 (p_holm 1.000)"
+volratio,low,1,decision,RW,default,none
+volratio,low,2,accuracy,RW,default,none
+volratio,low,2,decision,RW,default,none
+volratio,low,3,accuracy,RW,default,none
+volratio,low,3,decision,RW,default,none
+volratio,low,4,accuracy,RW,default,"Moderate (sign-consistent, not significant): ARIMA -0.02 (p_holm 0.850)"
+volratio,low,4,decision,RW,default,none
+volratio,low,5,accuracy,RW,default,none
+volratio,low,5,decision,RW,default,none
+volratio,low,6,accuracy,RW,default,none
+volratio,low,6,decision,RW,default,none
+volratio,low,7,accuracy,RW,default,"Moderate (sign-consistent, not significant): ARIMA -0.00 (p_holm 0.949)"
+volratio,low,7,decision,RW,default,none
+volratio,mid,1,accuracy,RW,default,none
+volratio,mid,1,decision,RW,default,"Moderate (sign-consistent, not significant): XGB -1.57 (p_holm 1.000)"
+volratio,mid,2,accuracy,RW,default,none
+volratio,mid,2,decision,RW,default,"Moderate (sign-consistent, not significant): ARIMA -2.09 (p_holm 1.000)"
+volratio,mid,3,accuracy,RW,default,none
+volratio,mid,3,decision,RW,default,none
+volratio,mid,4,accuracy,RW,default,"Moderate (sign-consistent, not significant): ARIMA -0.15 (p_holm 0.708)"
+volratio,mid,4,decision,RW,default,none
+volratio,mid,5,accuracy,RW,default,"Moderate (sign-consistent, not significant): ARIMA -0.06 (p_holm 1.000)"
+volratio,mid,5,decision,RW,default,none
+volratio,mid,6,accuracy,RW,default,none
+volratio,mid,6,decision,RW,default,none
+volratio,mid,7,accuracy,RW,default,none
+volratio,mid,7,decision,RW,default,none
+trend,high,1,uncertainty,vol-scaled conformal,Strong,coverage 0.914; Kupiec p>0.05 in 6 blocks; B6 ok: True
+trend,high,2,uncertainty,vol-scaled conformal,Strong,coverage 0.881; Kupiec p>0.05 in 4 blocks; B6 ok: True
+trend,high,3,uncertainty,vol-scaled conformal,Strong,coverage 0.890; Kupiec p>0.05 in 5 blocks; B6 ok: True
+trend,high,4,uncertainty,vol-scaled conformal,Strong,coverage 0.892; Kupiec p>0.05 in 6 blocks; B6 ok: True
+trend,high,5,uncertainty,vol-scaled conformal,Moderate,coverage 0.874; Kupiec p>0.05 in 4 blocks; B6 ok: False
+trend,high,6,uncertainty,vol-scaled conformal,Strong,coverage 0.873; Kupiec p>0.05 in 4 blocks; B6 ok: True
+trend,high,7,uncertainty,vol-scaled conformal,Weak,coverage 0.867; Kupiec p>0.05 in 2 blocks; B6 ok: False
+trend,low,1,uncertainty,vol-scaled conformal,Strong,coverage 0.900; Kupiec p>0.05 in 4 blocks; B6 ok: True
+trend,low,2,uncertainty,vol-scaled conformal,Strong,coverage 0.897; Kupiec p>0.05 in 4 blocks; B6 ok: True
+trend,low,3,uncertainty,vol-scaled conformal,Weak,coverage 0.914; Kupiec p>0.05 in 3 blocks; B6 ok: True
+trend,low,4,uncertainty,vol-scaled conformal,Weak,coverage 0.902; Kupiec p>0.05 in 3 blocks; B6 ok: True
+trend,low,5,uncertainty,sqrt(h) rule,Weak,coverage 0.887; Kupiec p>0.05 in 0 blocks; B6 ok: False
+trend,low,6,uncertainty,static conformal,Weak,coverage 0.875; Kupiec p>0.05 in 0 blocks; B6 ok: False
+trend,low,7,uncertainty,static conformal,Weak,coverage 0.892; Kupiec p>0.05 in 1 blocks; B6 ok: False
+trend,mid,1,uncertainty,static conformal,Moderate,coverage 0.902; Kupiec p>0.05 in 4 blocks; B6 ok: False
+trend,mid,2,uncertainty,vol-scaled conformal,Strong,coverage 0.896; Kupiec p>0.05 in 5 blocks; B6 ok: True
+trend,mid,3,uncertainty,vol-scaled conformal,Strong,coverage 0.872; Kupiec p>0.05 in 4 blocks; B6 ok: True
+trend,mid,4,uncertainty,vol-scaled conformal,Strong,coverage 0.872; Kupiec p>0.05 in 4 blocks; B6 ok: True
+trend,mid,5,uncertainty,static conformal,Weak,coverage 0.865; Kupiec p>0.05 in 3 blocks; B6 ok: False
+trend,mid,6,uncertainty,vol-scaled conformal,Weak,coverage 0.865; Kupiec p>0.05 in 3 blocks; B6 ok: False
+trend,mid,7,uncertainty,vol-scaled conformal,Weak,coverage 0.869; Kupiec p>0.05 in 3 blocks; B6 ok: True
+vol,high,1,uncertainty,vol-scaled conformal,Strong,coverage 0.927; Kupiec p>0.05 in 4 blocks; B6 ok: True
+vol,high,2,uncertainty,vol-scaled conformal,Strong,coverage 0.901; Kupiec p>0.05 in 5 blocks; B6 ok: True
+vol,high,3,uncertainty,vol-scaled conformal,Strong,coverage 0.909; Kupiec p>0.05 in 4 blocks; B6 ok: True
+vol,high,4,uncertainty,vol-scaled conformal,Strong,coverage 0.906; Kupiec p>0.05 in 4 blocks; B6 ok: True
+vol,high,5,uncertainty,vol-scaled conformal,Weak,coverage 0.897; Kupiec p>0.05 in 2 blocks; B6 ok: False
+vol,high,6,uncertainty,vol-scaled conformal,Weak,coverage 0.896; Kupiec p>0.05 in 3 blocks; B6 ok: False
+vol,high,7,uncertainty,vol-scaled conformal,Weak,coverage 0.895; Kupiec p>0.05 in 3 blocks; B6 ok: False
+vol,low,1,uncertainty,static conformal,Weak,coverage 0.900; Kupiec p>0.05 in 3 blocks; B6 ok: False
+vol,low,2,uncertainty,sqrt(h) rule,Weak,coverage 0.892; Kupiec p>0.05 in 3 blocks; B6 ok: False
+vol,low,3,uncertainty,static conformal,Weak,coverage 0.880; Kupiec p>0.05 in 3 blocks; B6 ok: False
+vol,low,4,uncertainty,static conformal,Weak,coverage 0.884; Kupiec p>0.05 in 3 blocks; B6 ok: False
+vol,low,5,uncertainty,static conformal,Weak,coverage 0.880; Kupiec p>0.05 in 3 blocks; B6 ok: False
+vol,low,6,uncertainty,static conformal,Weak,coverage 0.861; Kupiec p>0.05 in 3 blocks; B6 ok: False
+vol,low,7,uncertainty,static conformal,Weak,coverage 0.869; Kupiec p>0.05 in 2 blocks; B6 ok: False
+vol,mid,1,uncertainty,static conformal,Weak,coverage 0.899; Kupiec p>0.05 in 3 blocks; B6 ok: False
+vol,mid,2,uncertainty,vol-scaled conformal,Weak,coverage 0.886; Kupiec p>0.05 in 2 blocks; B6 ok: False
+vol,mid,3,uncertainty,vol-scaled conformal,Weak,coverage 0.902; Kupiec p>0.05 in 2 blocks; B6 ok: False
+vol,mid,4,uncertainty,vol-scaled conformal,Weak,coverage 0.894; Kupiec p>0.05 in 1 blocks; B6 ok: False
+vol,mid,5,uncertainty,vol-scaled conformal,Weak,coverage 0.873; Kupiec p>0.05 in 1 blocks; B6 ok: False
+vol,mid,6,uncertainty,vol-scaled conformal,Weak,coverage 0.863; Kupiec p>0.05 in 1 blocks; B6 ok: False
+vol,mid,7,uncertainty,vol-scaled conformal,Weak,coverage 0.873; Kupiec p>0.05 in 1 blocks; B6 ok: False
+volratio,high,1,uncertainty,vol-scaled conformal,Strong,coverage 0.931; Kupiec p>0.05 in 4 blocks; B6 ok: True
+volratio,high,2,uncertainty,vol-scaled conformal,Strong,coverage 0.913; Kupiec p>0.05 in 5 blocks; B6 ok: True
+volratio,high,3,uncertainty,vol-scaled conformal,Moderate,coverage 0.910; Kupiec p>0.05 in 5 blocks; B6 ok: False
+volratio,high,4,uncertainty,vol-scaled conformal,Moderate,coverage 0.911; Kupiec p>0.05 in 4 blocks; B6 ok: False
+volratio,high,5,uncertainty,vol-scaled conformal,Moderate,coverage 0.896; Kupiec p>0.05 in 5 blocks; B6 ok: False
+volratio,high,6,uncertainty,vol-scaled conformal,Weak,coverage 0.886; Kupiec p>0.05 in 2 blocks; B6 ok: False
+volratio,high,7,uncertainty,vol-scaled conformal,Weak,coverage 0.882; Kupiec p>0.05 in 3 blocks; B6 ok: False
+volratio,low,1,uncertainty,sqrt(h) rule,Moderate,coverage 0.909; Kupiec p>0.05 in 4 blocks; B6 ok: False
+volratio,low,2,uncertainty,sqrt(h) rule,Moderate,coverage 0.911; Kupiec p>0.05 in 4 blocks; B6 ok: False
+volratio,low,3,uncertainty,sqrt(h) rule,Moderate,coverage 0.904; Kupiec p>0.05 in 4 blocks; B6 ok: False
+volratio,low,4,uncertainty,sqrt(h) rule,Moderate,coverage 0.891; Kupiec p>0.05 in 4 blocks; B6 ok: False
+volratio,low,5,uncertainty,static conformal,Weak,coverage 0.891; Kupiec p>0.05 in 3 blocks; B6 ok: False
+volratio,low,6,uncertainty,static conformal,Moderate,coverage 0.888; Kupiec p>0.05 in 4 blocks; B6 ok: False
+volratio,low,7,uncertainty,static conformal,Moderate,coverage 0.903; Kupiec p>0.05 in 4 blocks; B6 ok: False
+volratio,mid,1,uncertainty,static conformal,Strong,coverage 0.901; Kupiec p>0.05 in 6 blocks; B6 ok: True
+volratio,mid,2,uncertainty,static conformal,Moderate,coverage 0.898; Kupiec p>0.05 in 5 blocks; B6 ok: False
+volratio,mid,3,uncertainty,static conformal,Moderate,coverage 0.886; Kupiec p>0.05 in 4 blocks; B6 ok: False
+volratio,mid,4,uncertainty,vol-scaled conformal,Moderate,coverage 0.906; Kupiec p>0.05 in 5 blocks; B6 ok: False
+volratio,mid,5,uncertainty,static conformal,Moderate,coverage 0.881; Kupiec p>0.05 in 4 blocks; B6 ok: False
+volratio,mid,6,uncertainty,vol-scaled conformal,Moderate,coverage 0.869; Kupiec p>0.05 in 4 blocks; B6 ok: False
+volratio,mid,7,uncertainty,static conformal,Strong,coverage 0.894; Kupiec p>0.05 in 5 blocks; B6 ok: True
+all,all,1,uncertainty,vol-scaled conformal,Strong,coverage 0.912; Kupiec p>0.05 in 6 blocks; B6 ok: True
+all,all,2,uncertainty,vol-scaled conformal,Strong,coverage 0.888; Kupiec p>0.05 in 6 blocks; B6 ok: True
+all,all,3,uncertainty,vol-scaled conformal,Strong,coverage 0.892; Kupiec p>0.05 in 5 blocks; B6 ok: True
+all,all,4,uncertainty,vol-scaled conformal,Strong,coverage 0.890; Kupiec p>0.05 in 6 blocks; B6 ok: True
+all,all,5,uncertainty,vol-scaled conformal,Weak,coverage 0.871; Kupiec p>0.05 in 2 blocks; B6 ok: False
+all,all,6,uncertainty,vol-scaled conformal,Weak,coverage 0.870; Kupiec p>0.05 in 3 blocks; B6 ok: False
+all,all,7,uncertainty,vol-scaled conformal,Weak,coverage 0.870; Kupiec p>0.05 in 1 blocks; B6 ok: False

@@ -35,6 +35,8 @@ ROBUST = {
                         "IJDSA_DROP_FLAT": "1", "IJDSA_DROP_FLAT_FROM": "2008-01-01"},
                        ["rf", "xgb", "gru", "chronos"]),
     "usdlag7": ({"IJDSA_USD_LAG": "7"}, ["xgb", "gru"]),
+    # revision R2: hyperparameters re-tuned on the validation set of every block (same budget and search space)
+    "retune": ({"IJDSA_RETUNE_EACH_BLOCK": "1"}, ["rf", "xgb", "gru"]),
 }
 
 
@@ -94,6 +96,9 @@ class Runner:
             learned = [("svr", "full", ["0"])] + [(k, "full", seeds) for k in ["rf", "xgb", "dnn", "lstm", "gru"]] \
                 + [(k, "price", seeds) for k in ["xgb", "gru"]]
         else:
+            if (extra or {}).get("IJDSA_RETUNE_EACH_BLOCK") == "1":     # per-block tuning before estimation
+                self.parallel([(f"{p}tune_{k}_full", ["scripts/tune.py", k, "full"], extra)
+                               for k in (models or []) if k != "chronos"])
             learned = [(k, "full", seeds) for k in (models or []) if k != "chronos"]
         tasks = [(f"{p}learned_{k}_{v}_s{s}", ["scripts/run_learned.py", k, v, s], extra)
                  for k, v, ss in learned for s in ss]
@@ -153,6 +158,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--only", choices=["main", "robust", "report"], default=None)
     ap.add_argument("--export", default=None, help="folder that receives tables, figures and reports at the end")
+    ap.add_argument("--robust-tags", default=None, help="comma-separated subset of robustness runs, e.g. retune")
     a = ap.parse_args()
 
     res = ROOT / ("results_smoke" if a.smoke else "results")
@@ -175,7 +181,8 @@ def main():
         R.run("time_models", ["scripts/time_models.py"])
         R.analysis()
     if a.only in (None, "robust"):
-        for tag, (extra, models) in ROBUST.items():
+        tags = a.robust_tags.split(",") if a.robust_tags else list(ROBUST)
+        for tag, (extra, models) in [(t, ROBUST[t]) for t in tags]:
             if tag.startswith("arabica") and not ARABICA.exists():
                 R.note(f"SKIP arabica: file not found ({ARABICA.relative_to(ROOT)})")
                 continue

@@ -19,6 +19,11 @@ MAIN_RESULTS = ROOT / ("results_smoke" if SMOKE else "results")
 RESULTS = MAIN_RESULTS / "robust" / TAG if TAG else MAIN_RESULTS
 FORECASTS = RESULTS / "forecasts"
 TUNING = MAIN_RESULTS / "tuning"          # hyperparameters are tuned once (main run) and frozen for every variant
+# Revision R2 robustness run 'retune': tune RF, XGB and GRU separately on the validation set of EACH block
+# (same budget and search space); its tuning files stay inside results/robust/retune/tuning.
+RETUNE_EACH_BLOCK = os.environ.get("IJDSA_RETUNE_EACH_BLOCK") == "1"
+if RETUNE_EACH_BLOCK:
+    TUNING = RESULTS / "tuning"
 FIGURES = MAIN_RESULTS / "figures"
 
 # ---- data -------------------------------------------------------------

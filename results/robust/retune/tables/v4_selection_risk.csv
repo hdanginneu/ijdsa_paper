@@ -1,0 +1,5 @@
+procedure,n_cells,n_worse_than_RW,n_better_than_RW,n_ties,share_worse_than_RW,stat_kind,mean_test_stat,median_test_stat,mean_selection_regret,n_RW_selected,selected_frequency,conclusion_worse_majority
+P1,42,31,11,0,0.7380952380952381,MAE ratio vs RW,1.011678041536182,1.004084132458841,2.628691149308147,0,RF 19; GRU 9; ARIMA 8; COMB 3; XGB 2; Drift 1,True
+P2,42,30,11,1,0.7142857142857143,MAE ratio vs RW,1.011671953170433,1.004084132458841,2.6569756211293396,1,RF 19; GRU 9; ARIMA 8; COMB 3; XGB 2; RW 1,True
+P3,42,19,12,11,0.4523809523809524,regret diff vs RW (USD/t),-1.823940599053016,0.0,6.491265071199855,0,COMB 13; XGB 7; RF 7; ARIMA 7; Drift 5; GRU 3,False
+P4,168,82,30,56,0.4880952380952381,MAE ratio selected w vs w = 0,1.01395985385166,0.9999999999999989,,56,w = 0 in 56 cells,False
